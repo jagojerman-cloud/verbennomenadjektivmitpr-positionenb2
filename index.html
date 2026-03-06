@@ -113,7 +113,7 @@ VERBEN, NOMEN, ADJEKTIV MIT PRÄPOSITIONEN
 </div>
 
 <div class="instruction">
-Anweisung: Wähle die richtige Präposition. Niveau B2–C1.
+Anweisung: Wähle die richtige Präposition. Klicke auf die richtige Antwort.
 </div>
 
 <div class="progress" id="progress"></div>
@@ -133,49 +133,62 @@ Anweisung: Wähle die richtige Präposition. Niveau B2–C1.
 
 const quiz = [
 
-{q:"1. Er hat sich intensiv ___ der Problematik auseinandergesetzt.",a:["mit","über","auf"],c:0},
-{q:"2. Im Gegensatz ___ früher arbeiten wir heute digital.",a:["zu","mit","für"],c:0},
-{q:"3. Viele Menschen zweifeln ___ der Wirksamkeit der Maßnahme.",a:["an","über","mit"],c:0},
-{q:"4. Die Entscheidung steht im Einklang ___ den neuen Regeln.",a:["mit","zu","für"],c:0},
-{q:"5. Sie besteht ___ einer sofortigen Lösung.",a:["auf","an","für"],c:0},
-{q:"6. Er verfügt ___ umfangreiche Erfahrung.",a:["über","an","mit"],c:0},
-{q:"7. Die Kritik richtet sich ___ die Regierung.",a:["gegen","über","auf"],c:0},
-{q:"8. Wir müssen uns stärker ___ Nachhaltigkeit konzentrieren.",a:["auf","über","für"],c:0},
-{q:"9. Sie leidet ___ den Folgen des Stresses.",a:["unter","über","mit"],c:0},
-{q:"10. Er ist verantwortlich ___ das gesamte Projekt.",a:["für","an","über"],c:0},
-{q:"11. Im Hinblick ___ die Zukunft sind Reformen nötig.",a:["auf","für","über"],c:0},
-{q:"12. Die Diskussion dreht sich ___ soziale Ungleichheit.",a:["um","über","für"],c:0},
-{q:"13. Er ist überzeugt ___ der Richtigkeit seiner Theorie.",a:["von","über","für"],c:0},
-{q:"14. Das Unternehmen reagierte schnell ___ die Kritik.",a:["auf","für","über"],c:0},
-{q:"15. Viele Studierende beteiligen sich aktiv ___ dem Projekt.",a:["an","für","über"],c:0},
-{q:"16. Die Forschung trägt ___ einem besseren Verständnis bei.",a:["zu","für","über"],c:0},
-{q:"17. Sie klagt ___ starke Kopfschmerzen.",a:["über","für","mit"],c:0},
-{q:"18. Er hat großen Einfluss ___ die Entscheidung.",a:["auf","für","über"],c:0},
-{q:"19. Das Ergebnis hängt stark ___ der Vorbereitung ab.",a:["von","an","über"],c:0},
-{q:"20. Wir müssen uns ___ diese Herausforderung einstellen.",a:["auf","über","für"],c:0},
-{q:"21. Die Studie basiert ___ umfangreichen Daten.",a:["auf","über","für"],c:0},
-{q:"22. Er sieht die Situation kritisch ___ der aktuellen Entwicklungen.",a:["angesichts","über","für"],c:0},
-{q:"23. Die Organisation setzt sich ___ Menschenrechte ein.",a:["für","an","über"],c:0},
-{q:"24. Sie ist bekannt ___ ihre kritischen Analysen.",a:["für","über","an"],c:0},
-{q:"25. Viele Experten warnen ___ den möglichen Folgen.",a:["vor","über","für"],c:0}
+{q:"Ich warte ___ den Bus.",a:["auf","für","mit"],c:0},
+{q:"Er interessiert sich ___ Geschichte.",a:["an","für","mit"],c:1},
+{q:"Wir denken ___ dich.",a:["an","für","über"],c:0},
+{q:"Sie träumt ___ einer Reise.",a:["über","von","mit"],c:1},
+{q:"Ich habe Angst ___ Spinnen.",a:["vor","mit","für"],c:0},
+{q:"Er ist stolz ___ seinen Sohn.",a:["auf","für","über"],c:0},
+{q:"Wir sprechen ___ das Problem.",a:["über","für","mit"],c:0},
+{q:"Ich helfe dir ___ der Aufgabe.",a:["an","bei","für"],c:1},
+{q:"Sie bittet mich ___ Hilfe.",a:["für","um","an"],c:1},
+{q:"Er glaubt ___ Gott.",a:["in","an","auf"],c:1},
+{q:"Ich erinnere mich ___ den Urlaub.",a:["an","für","über"],c:0},
+{q:"Wir lachen ___ den Witz.",a:["für","über","mit"],c:1},
+{q:"Er bedankt sich ___ die Hilfe.",a:["für","an","über"],c:0},
+{q:"Ich nehme ___ dem Kurs teil.",a:["bei","an","für"],c:1},
+{q:"Sie wartet ___ ihre Freundin.",a:["auf","für","über"],c:0},
+{q:"Er ist zufrieden ___ dem Ergebnis.",a:["mit","für","an"],c:0},
+{q:"Wir sind interessiert ___ Kunst.",a:["an","für","über"],c:0},
+{q:"Ich bin bereit ___ die Prüfung.",a:["für","an","über"],c:0},
+{q:"Er ist bekannt ___ seine Musik.",a:["für","an","über"],c:0},
+{q:"Ich träume ___ einem Haus.",a:["über","von","für"],c:1},
+{q:"Sie denkt oft ___ ihre Familie.",a:["über","an","für"],c:1},
+{q:"Wir diskutieren ___ Politik.",a:["über","für","an"],c:0},
+{q:"Ich entschuldige mich ___ den Fehler.",a:["für","über","an"],c:0},
+{q:"Er kümmert sich ___ die Kinder.",a:["um","für","über"],c:0},
+{q:"Ich freue mich ___ den Urlaub.",a:["über","auf","an"],c:1}
 
 ];
 
 let current = 0;
+let shuffledAnswers = [];
+let correctIndex = 0;
+
+function shuffle(array){
+return array
+.map(value => ({value, sort: Math.random()}))
+.sort((a,b) => a.sort - b.sort)
+.map(({value}) => value);
+}
 
 function loadQuestion(){
 
-document.getElementById("question").innerText = quiz[current].q;
+const q = quiz[current];
+
+document.getElementById("question").innerText = q.q;
 
 document.getElementById("progress").innerText =
 "Frage "+(current+1)+" / "+quiz.length;
 
+shuffledAnswers = shuffle([...q.a]);
+
+correctIndex = shuffledAnswers.indexOf(q.a[q.c]);
+
 let answersHTML = "";
 
-quiz[current].a.forEach((ans,i)=>{
-
+shuffledAnswers.forEach((ans,i)=>{
 answersHTML += `<button class="answer" onclick="checkAnswer(this,${i})">${ans}</button>`;
-
 });
 
 document.getElementById("answers").innerHTML = answersHTML;
@@ -184,17 +197,15 @@ document.getElementById("answers").innerHTML = answersHTML;
 
 function checkAnswer(btn,index){
 
-const correct = quiz[current].c;
-
 const buttons = document.querySelectorAll(".answer");
 
 buttons.forEach(b=>b.disabled=true);
 
-if(index===correct){
+if(index===correctIndex){
 btn.classList.add("correct");
 }else{
 btn.classList.add("wrong");
-buttons[correct].classList.add("correct");
+buttons[correctIndex].classList.add("correct");
 }
 
 }
