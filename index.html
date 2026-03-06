@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Verben, Nomen, Adjektiv mit Präpositionen</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#5f9cff,#8fd3ff);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.quiz-box{
+background:white;
+padding:30px;
+border-radius:15px;
+width:650px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.title{
+font-size:26px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.instruction{
+font-size:15px;
+margin-bottom:20px;
+color:#444;
+}
+
+.progress{
+margin-bottom:15px;
+font-weight:bold;
+}
+
+.question{
+font-size:20px;
+margin-bottom:20px;
+}
+
+.answer{
+display:block;
+width:100%;
+margin:10px 0;
+padding:15px;
+font-size:16px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#eee;
+box-shadow:0 6px #999;
+transition:0.1s;
+}
+
+.answer:hover{
+background:#ddd;
+}
+
+.answer:active{
+box-shadow:0 2px #666;
+transform:translateY(4px);
+}
+
+.correct{
+background:#4CAF50 !important;
+color:white;
+}
+
+.wrong{
+background:#e74c3c !important;
+color:white;
+}
+
+.controls{
+margin-top:20px;
+}
+
+.nav{
+padding:12px 20px;
+margin:5px;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+background:#333;
+color:white;
+box-shadow:0 5px #111;
+}
+
+.nav:active{
+transform:translateY(3px);
+box-shadow:0 2px #111;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+
+<div class="title">
+VERBEN, NOMEN, ADJEKTIV MIT PRÄPOSITIONEN
+</div>
+
+<div class="instruction">
+Anweisung: Wähle die richtige Präposition. Niveau B2–C1.
+</div>
+
+<div class="progress" id="progress"></div>
+
+<div class="question" id="question"></div>
+
+<div id="answers"></div>
+
+<div class="controls">
+<button class="nav" onclick="prevQuestion()">⬅ Zurück</button>
+<button class="nav" onclick="nextQuestion()">Nächste ➜</button>
+</div>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{q:"1. Er hat sich intensiv ___ der Problematik auseinandergesetzt.",a:["mit","über","auf"],c:0},
+{q:"2. Im Gegensatz ___ früher arbeiten wir heute digital.",a:["zu","mit","für"],c:0},
+{q:"3. Viele Menschen zweifeln ___ der Wirksamkeit der Maßnahme.",a:["an","über","mit"],c:0},
+{q:"4. Die Entscheidung steht im Einklang ___ den neuen Regeln.",a:["mit","zu","für"],c:0},
+{q:"5. Sie besteht ___ einer sofortigen Lösung.",a:["auf","an","für"],c:0},
+{q:"6. Er verfügt ___ umfangreiche Erfahrung.",a:["über","an","mit"],c:0},
+{q:"7. Die Kritik richtet sich ___ die Regierung.",a:["gegen","über","auf"],c:0},
+{q:"8. Wir müssen uns stärker ___ Nachhaltigkeit konzentrieren.",a:["auf","über","für"],c:0},
+{q:"9. Sie leidet ___ den Folgen des Stresses.",a:["unter","über","mit"],c:0},
+{q:"10. Er ist verantwortlich ___ das gesamte Projekt.",a:["für","an","über"],c:0},
+{q:"11. Im Hinblick ___ die Zukunft sind Reformen nötig.",a:["auf","für","über"],c:0},
+{q:"12. Die Diskussion dreht sich ___ soziale Ungleichheit.",a:["um","über","für"],c:0},
+{q:"13. Er ist überzeugt ___ der Richtigkeit seiner Theorie.",a:["von","über","für"],c:0},
+{q:"14. Das Unternehmen reagierte schnell ___ die Kritik.",a:["auf","für","über"],c:0},
+{q:"15. Viele Studierende beteiligen sich aktiv ___ dem Projekt.",a:["an","für","über"],c:0},
+{q:"16. Die Forschung trägt ___ einem besseren Verständnis bei.",a:["zu","für","über"],c:0},
+{q:"17. Sie klagt ___ starke Kopfschmerzen.",a:["über","für","mit"],c:0},
+{q:"18. Er hat großen Einfluss ___ die Entscheidung.",a:["auf","für","über"],c:0},
+{q:"19. Das Ergebnis hängt stark ___ der Vorbereitung ab.",a:["von","an","über"],c:0},
+{q:"20. Wir müssen uns ___ diese Herausforderung einstellen.",a:["auf","über","für"],c:0},
+{q:"21. Die Studie basiert ___ umfangreichen Daten.",a:["auf","über","für"],c:0},
+{q:"22. Er sieht die Situation kritisch ___ der aktuellen Entwicklungen.",a:["angesichts","über","für"],c:0},
+{q:"23. Die Organisation setzt sich ___ Menschenrechte ein.",a:["für","an","über"],c:0},
+{q:"24. Sie ist bekannt ___ ihre kritischen Analysen.",a:["für","über","an"],c:0},
+{q:"25. Viele Experten warnen ___ den möglichen Folgen.",a:["vor","über","für"],c:0}
+
+];
+
+let current = 0;
+
+function loadQuestion(){
+
+document.getElementById("question").innerText = quiz[current].q;
+
+document.getElementById("progress").innerText =
+"Frage "+(current+1)+" / "+quiz.length;
+
+let answersHTML = "";
+
+quiz[current].a.forEach((ans,i)=>{
+
+answersHTML += `<button class="answer" onclick="checkAnswer(this,${i})">${ans}</button>`;
+
+});
+
+document.getElementById("answers").innerHTML = answersHTML;
+
+}
+
+function checkAnswer(btn,index){
+
+const correct = quiz[current].c;
+
+const buttons = document.querySelectorAll(".answer");
+
+buttons.forEach(b=>b.disabled=true);
+
+if(index===correct){
+btn.classList.add("correct");
+}else{
+btn.classList.add("wrong");
+buttons[correct].classList.add("correct");
+}
+
+}
+
+function nextQuestion(){
+
+if(current < quiz.length-1){
+current++;
+loadQuestion();
+}
+
+}
+
+function prevQuestion(){
+
+if(current > 0){
+current--;
+loadQuestion();
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
